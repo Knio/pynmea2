@@ -95,6 +95,14 @@ def test_whitespace():
     assert msg.render(dollar=False) == data.strip()
 
 
+def test_line_ending_without_checksum():
+    data = '$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W,A'
+    msg = pynmea2.parse(data + '\r\n')
+    assert msg.mode_indicator == 'A'
+    assert msg.is_valid
+    assert msg.render(checksum=False) == data
+
+
 def test_nmea_util():
     assert pynmea2.nmea_utils.dm_to_sd('0') == 0.
     assert pynmea2.nmea_utils.dm_to_sd('12108.1') == 121.135

@@ -62,7 +62,7 @@ class NMEASentence(NMEASentenceBase):
             )
 
             # rest of message
-            (?P<data>[^*]*)
+            (?P<data>[^*\r\n]*)
 
         )
         # checksum: *HH
