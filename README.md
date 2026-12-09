@@ -37,15 +37,15 @@ Example:
 >>> import pynmea2
 >>> msg = pynmea2.parse("$GPGGA,184353.07,1929.045,S,02410.506,E,1,04,2.6,100.00,M,-33.9,M,,0000*6D")
 >>> msg
-<GGA(timestamp=datetime.time(18, 43, 53), lat='1929.045', lat_dir='S', lon='02410.506', lon_dir='E', gps_qual='1', num_sats='04', horizontal_dil='2.6', altitude=100.0, altitude_units='M', geo_sep='-33.9', geo_sep_units='M', age_gps_data='', ref_station_id='0000')>
+<GGA(timestamp=datetime.time(18, 43, 53, 70000, tzinfo=datetime.timezone.utc), lat='1929.045', lat_dir='S', lon='02410.506', lon_dir='E', gps_qual=1, num_sats='04', horizontal_dil='2.6', altitude=100.0, altitude_units='M', geo_sep='-33.9', geo_sep_units='M', age_gps_data='', ref_station_id='0000')>
 ```
 
 The `NMEASentence` object has different properties, depending on its sentence type.
-The `GGA` message has the following properties:
+In this sentence, `msg.gps_qual` is the integer `1` and `msg.num_sats` is the string `'04'`, including the leading zero:
 
 ```python
 >>> msg.timestamp
-datetime.time(18, 43, 53)
+datetime.time(18, 43, 53, 70000, tzinfo=datetime.timezone.utc)
 >>> msg.lat
 '1929.045'
 >>> msg.lat_dir
@@ -55,7 +55,7 @@ datetime.time(18, 43, 53)
 >>> msg.lon_dir
 'E'
 >>> msg.gps_qual
-'1'
+1
 >>> msg.num_sats
 '04'
 >>> msg.horizontal_dil
@@ -80,13 +80,13 @@ For example, `latitude` and `longitude` properties exist as helpers to access th
 
 ```python
 >>> msg.latitude
--19.4840833333
+-19.484083333333334
 >>> msg.longitude
 24.1751
 >>> '%02d°%07.4f′' % (msg.latitude, msg.latitude_minutes)
 '-19°29.0450′'
 >>> '%02d°%02d′%07.4f″' % (msg.latitude, msg.latitude_minutes, msg.latitude_seconds)
-"-19°29′02.7000″"
+'-19°29′02.7000″'
 ```
 
 Sentence types that pynmea2 has no definition for are still parsed: a talker sentence is returned as a plain `TalkerSentence` and a proprietary sentence as a plain `ProprietarySentence`, with the raw field values in `data`. Input that is not an NMEA sentence still raises `ParseError`.
