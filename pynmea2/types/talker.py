@@ -319,7 +319,6 @@ class GSV(TalkerSentence):
         ('SNR 4', 'snr_4'),
     )  # 00-99 dB
 
-
     @property
     def _signal_id_index(self):
         # Three header fields, zero to four four-field satellite groups,
