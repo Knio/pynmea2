@@ -142,7 +142,10 @@ class ValidGSAFix(object):
     #pylint: disable=no-member
     @property
     def is_valid(self):
-        return int(self.mode_fix_type) in [2, 3]
+        try:
+            return int(self.mode_fix_type) in [2, 3]
+        except ValueError:
+            return False
 
 
 class ValidGGAFix(object):

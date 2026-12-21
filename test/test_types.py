@@ -292,6 +292,13 @@ def test_GSA():
     assert msg.is_valid == True
     assert msg.render() == data
 
+@pytest.mark.parametrize("mode, valid", [
+    ("", False), ("X", False), ("1", False), ("2", True), ("3", True),
+])
+def test_GSA_fix_type(mode, valid):
+    msg = pynmea2.parse("$GPGSA,A,%s,02,,,07,,09,24,26,,,,,1.6,1.6,1.0" % mode)
+    assert msg.is_valid is valid
+
 def test_VBW():
     data = "XXVBW,1.2,3.4,A,5.6,7.8,A"
     msg = pynmea2.parse(data)
