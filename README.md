@@ -167,3 +167,18 @@ while 1:
         print('Parse error: {}'.format(e))
         continue
 ```
+
+## Selecting GGA messages
+
+Each call to `pynmea2.parse(line)` returns one message. To read position
+fields only from GGA messages, replace `print(repr(msg))` in either loop
+above with:
+
+```python
+if isinstance(msg, pynmea2.GGA):
+    print(msg.talker, msg.latitude, msg.longitude, msg.altitude)
+```
+
+Both `$GPGGA` and `$GNGGA` parse as `GGA` messages. A check for the
+`$GPGGA` prefix would miss the second one. To select a specific talker,
+add `and msg.talker == 'GP'` to the condition.
