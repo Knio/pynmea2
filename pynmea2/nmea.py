@@ -180,7 +180,11 @@ class NMEASentence(NMEASentenceBase):
             return object.__setattr__(self, name, value)
 
         i = t.name_to_idx[name]
-        self.data[i] = str(value)
+        value = str(value)
+        if i >= len(self.data):
+            # A sentence may omit trailing fields. Keep intervening fields empty.
+            self.data.extend([''] * (i + 1 - len(self.data)))
+        self.data[i] = value
 
     def __repr__(self):
         #pylint: disable=invalid-name

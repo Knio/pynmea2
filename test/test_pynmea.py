@@ -83,6 +83,21 @@ def test_missing_4():
     assert msg.render() == data
 
 
+def test_set_omitted_mode_indicator():
+    msg = pynmea2.parse('$GPRMC,123519.00,A,4807.038,N,01131.000,E,,,230394,,*33')
+    msg.mode_indicator = 'S'
+    assert msg.render() == '$GPRMC,123519.00,A,4807.038,N,01131.000,E,,,230394,,,S*4C'
+
+
+def test_set_field_after_omitted_fields():
+    msg = pynmea2.parse('$GPVTG,,T,,M,0.00,N*1B')
+    msg.faa_mode = 'A'
+    assert msg.data == ['', 'T', '', 'M', '0.00', 'N', '', '', 'A']
+    restored = pynmea2.parse(msg.render(), checksums='required')
+    assert restored.spd_over_grnd_kmph is None
+    assert restored.faa_mode == 'A'
+
+
 def test_dollar():
     data = 'GPGSV,3,3,09,24,03,046,*47\r\n'
     msg = pynmea2.parse(data)
