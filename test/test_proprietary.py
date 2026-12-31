@@ -141,7 +141,15 @@ def test_ubx03():
     msg = pynmea2.parse(data)
     assert type(msg) == pynmea2.ubx.UBX03
     assert msg.num_sv == 20
+    assert len(msg.satellite_list) == 6 * msg.num_sv
+    assert msg.satellite_list[:6] == ['3', 'e', '281', '72', '36', '062']
     assert msg.render() == data
+
+
+def test_ubx03_no_satellites():
+    msg = pynmea2.parse('$PUBX,03,00*1C')
+    assert msg.num_sv == 0
+    assert msg.satellite_list == []
 
 
 def test_ubx04():

@@ -53,7 +53,7 @@ class UBX03(UBX):
 
     @property
     def satellite_list(self):
-        return self.data[1:]
+        return self.data[len(self.fields):]
 
 
 class UBX04(UBX):
